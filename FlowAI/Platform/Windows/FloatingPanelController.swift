@@ -10,10 +10,12 @@ import SwiftUI
 final class FloatingPanelController: NSObject, NSWindowDelegate {
     private(set) var isVisible = false
 
+    @ObservationIgnored private let microphone: MicrophonePermission
     @ObservationIgnored private let autosaveName: String
     @ObservationIgnored private(set) var panel: NSPanel?
 
-    init(autosaveName: String = "FlowAIFloatingPanel") {
+    init(microphone: MicrophonePermission, autosaveName: String = "FlowAIFloatingPanel") {
+        self.microphone = microphone
         self.autosaveName = autosaveName
         super.init()
     }
@@ -27,6 +29,7 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
     }
 
     func show() {
+        microphone.refresh()
         let panel = self.panel ?? makePanel()
         self.panel = panel
         // FlowAI is not the active app, so `orderFront` is not enough.
@@ -57,7 +60,7 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
         panel.becomesKeyOnlyIfNeeded = true
         panel.isReleasedWhenClosed = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        panel.contentView = NSHostingView(rootView: FloatingPanelView())
+        panel.contentView = NSHostingView(rootView: FloatingPanelView(microphone: microphone))
         panel.delegate = self
 
         if !panel.setFrameUsingName(autosaveName) {

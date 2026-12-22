@@ -41,7 +41,7 @@ Tasks:
 Tasks:
 - [x] Implement menu bar integration.
 - [x] Create the initial floating window.
-- [ ] Configure microphone permission handling.
+- [x] Configure microphone permission handling.
 - [ ] Prototype global keyboard shortcuts.
 - [ ] Prototype clipboard-based text insertion.
 - [ ] Investigate Accessibility permissions and application compatibility.
@@ -183,7 +183,7 @@ Detailed implementation tasks belong in the development workflow or issue tracke
 
 **Status:** In Progress (M0 completed on 2026-12-22)
 
-**Immediate next action:** Research and plan microphone permission handling.
+**Immediate next action:** Research and plan the global keyboard shortcut prototype.
 
 ---
 

@@ -5,7 +5,7 @@
 - **Overall status:** In Progress
 - **Current milestone:** M1 — macOS Integration Foundation
 - **Current milestone status:** In Progress
-- **Last updated:** 2026-12-22
+- **Last updated:** 2026-12-23
 
 ## 2. Milestone Progress
 
@@ -25,7 +25,7 @@
 **M1 — macOS Integration Foundation**
 
 - [x] Menu bar integration and floating window (Task 1).
-- [ ] Microphone permission handling.
+- [x] Microphone permission handling (Task 2).
 - [ ] Global keyboard shortcut prototype.
 - [ ] Clipboard-based text insertion prototype.
 - [ ] Accessibility permissions and application compatibility.
@@ -34,13 +34,22 @@ M0 verification (2026-12-22): Debug and Release builds succeeded, 1 unit test pa
 
 Task 1 verification (2026-12-22): Debug and Release builds succeeded, 6 unit tests passed, and manual testing on the target Mac was confirmed by the user.
 
+Task 2 verification (2026-12-23):
+
+- Microphone permission is requested only after the user explicitly clicks Allow Microphone; no prompt appears automatically at launch.
+- The app handles the authorized, not determined, denied, and restricted states, using Apple's microphone authorization APIs.
+- Permission state is shared between the floating panel and menu bar, and refreshes when the panel or menu opens and when the app becomes active.
+- Permission persists after restarting FlowAI with Apple Development signing.
+- Debug and Release builds succeeded, and all 15 automated tests passed.
+- Note: manual denial handling was not separately verified; automated tests cover the denied state.
+
 ## 4. Blockers
 
 None currently identified.
 
 ## 5. Next Action
 
-Research and plan the next M1 task, microphone permission handling, and get approval before implementing.
+Research and plan the next M1 task, the global keyboard shortcut prototype, and get approval before implementing.
 
 ## 6. Tracker Maintenance Rules
 
