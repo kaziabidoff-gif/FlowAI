@@ -1,14 +1,15 @@
 import SwiftUI
 
-struct ContentView: View {
+struct FloatingPanelView: View {
+    static let size = CGSize(width: 320, height: 160)
+
     var body: some View {
         VStack(spacing: 8) {
             Text("FlowAI")
                 .font(.largeTitle)
-            Text("Project foundation is ready.")
+            Text("Ready")
                 .foregroundStyle(.secondary)
         }
-        .frame(minWidth: 360, minHeight: 220)
-        .padding()
+        .frame(width: Self.size.width, height: Self.size.height)
     }
 }

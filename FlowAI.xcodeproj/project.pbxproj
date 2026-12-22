@@ -108,6 +108,7 @@
 			ENABLE_APP_SANDBOX = NO;
 			ENABLE_HARDENED_RUNTIME = YES;
 			GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_KEY_LSUIElement = YES;
 			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
 			MARKETING_VERSION = 0.1.0;
 			PRODUCT_BUNDLE_IDENTIFIER = com.kaziabid.FlowAI;
@@ -123,6 +124,7 @@
 			ENABLE_APP_SANDBOX = NO;
 			ENABLE_HARDENED_RUNTIME = YES;
 			GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_KEY_LSUIElement = YES;
 			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
 			MARKETING_VERSION = 0.1.0;
 			PRODUCT_BUNDLE_IDENTIFIER = com.kaziabid.FlowAI;

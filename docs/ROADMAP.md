@@ -39,8 +39,8 @@ Tasks:
 **Objective:** Establish the essential macOS application interactions.
 
 Tasks:
-- [ ] Implement menu bar integration.
-- [ ] Create the initial floating window.
+- [x] Implement menu bar integration.
+- [x] Create the initial floating window.
 - [ ] Configure microphone permission handling.
 - [ ] Prototype global keyboard shortcuts.
 - [ ] Prototype clipboard-based text insertion.
@@ -181,9 +181,9 @@ Detailed implementation tasks belong in the development workflow or issue tracke
 
 **Current milestone:** M1 — macOS Integration Foundation
 
-**Status:** Not Started (M0 completed on 2026-12-22)
+**Status:** In Progress (M0 completed on 2026-12-22)
 
-**Immediate next action:** M1 Task 1 — menu bar integration and floating window.
+**Immediate next action:** Research and plan microphone permission handling.
 
 ---
 

@@ -2,9 +2,12 @@ import SwiftUI
 
 @main
 struct FlowAIApp: App {
+    @State private var panelController = FloatingPanelController()
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("FlowAI", systemImage: "waveform") {
+            MenuBarContent(panelController: panelController)
         }
+        .menuBarExtraStyle(.menu)
     }
 }

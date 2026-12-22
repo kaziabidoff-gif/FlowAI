@@ -4,7 +4,7 @@
 
 - **Overall status:** In Progress
 - **Current milestone:** M1 — macOS Integration Foundation
-- **Current milestone status:** Not Started
+- **Current milestone status:** In Progress
 - **Last updated:** 2026-12-22
 
 ## 2. Milestone Progress
@@ -12,7 +12,7 @@
 | Milestone | Description | Status |
 |---|---|---|
 | M0 | Native Project Foundation | Completed |
-| M1 | macOS Integration Foundation | Not Started |
+| M1 | macOS Integration Foundation | In Progress |
 | M2 | Audio and Speech Recognition | Not Started |
 | M3 | Universal Voice Typing MVP | Not Started |
 | M4 | Claude AI Integration | Not Started |
@@ -24,7 +24,7 @@
 
 **M1 — macOS Integration Foundation**
 
-- [ ] Menu bar integration and floating window (Task 1).
+- [x] Menu bar integration and floating window (Task 1).
 - [ ] Microphone permission handling.
 - [ ] Global keyboard shortcut prototype.
 - [ ] Clipboard-based text insertion prototype.
@@ -32,13 +32,15 @@
 
 M0 verification (2026-12-22): Debug and Release builds succeeded, 1 unit test passed, and the Release app launched and opened a window on the target Mac.
 
+Task 1 verification (2026-12-22): Debug and Release builds succeeded, 6 unit tests passed, and manual testing on the target Mac was confirmed by the user.
+
 ## 4. Blockers
 
 None currently identified.
 
 ## 5. Next Action
 
-Implement M1 Task 1: menu bar integration and floating window.
+Research and plan the next M1 task, microphone permission handling, and get approval before implementing.
 
 ## 6. Tracker Maintenance Rules
 
