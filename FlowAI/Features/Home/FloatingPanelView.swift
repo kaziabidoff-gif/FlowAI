@@ -5,6 +5,7 @@ struct FloatingPanelView: View {
     static let size = CGSize(width: 320, height: 200)
 
     let microphone: MicrophonePermission
+    let dictation: DictationController
 
     var body: some View {
         VStack(spacing: 10) {
@@ -22,7 +23,7 @@ struct FloatingPanelView: View {
     private var microphoneStatus: some View {
         switch microphone.status {
         case .authorized:
-            explanation("Ready")
+            dictationStatus
         case .notDetermined:
             explanation("FlowAI needs your microphone for voice typing and voice chat.")
             Button("Allow Microphone") {
@@ -38,6 +39,60 @@ struct FloatingPanelView: View {
             explanation("Microphone access is restricted on this Mac, so FlowAI cannot use it.")
         @unknown default:
             explanation("Microphone status is unknown.")
+        }
+    }
+
+    @ViewBuilder
+    private var dictationStatus: some View {
+        switch dictation.phase {
+        case .idle:
+            explanation(dictation.message ?? "Ready. Press ⌃⇧Space to dictate.")
+            transcriptText
+            Button("Start Dictation") {
+                dictation.start()
+            }
+        case .recording:
+            Label("Recording…", systemImage: "mic.fill")
+                .foregroundStyle(.red)
+            HStack {
+                Button("Stop") {
+                    Task { await dictation.finish() }
+                }
+                Button("Cancel") {
+                    dictation.cancel()
+                }
+            }
+        case .paused:
+            explanation("Paused")
+            HStack {
+                Button("Resume") {
+                    dictation.resume()
+                }
+                Button("Stop") {
+                    Task { await dictation.finish() }
+                }
+                Button("Cancel") {
+                    dictation.cancel()
+                }
+            }
+        case .transcribing, .inserting:
+            ProgressView()
+                .controlSize(.small)
+            explanation(dictation.phase == .transcribing ? "Transcribing…" : "Inserting…")
+            transcriptText
+            Button("Cancel") {
+                dictation.cancel()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var transcriptText: some View {
+        if let transcript = dictation.transcript {
+            Text(transcript)
+                .lineLimit(3)
+                .truncationMode(.head)
+                .fixedSize(horizontal: false, vertical: false)
         }
     }
 

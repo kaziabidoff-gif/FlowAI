@@ -42,8 +42,8 @@ Tasks:
 - [x] Implement menu bar integration.
 - [x] Create the initial floating window.
 - [x] Configure microphone permission handling.
-- [ ] Prototype global keyboard shortcuts.
-- [ ] Prototype clipboard-based text insertion.
+- [ ] Prototype global keyboard shortcuts. (Implemented; awaiting manual verification.)
+- [ ] Prototype clipboard-based text insertion. (Implemented; awaiting manual verification.)
 - [ ] Investigate Accessibility permissions and application compatibility.
 
 **Completion criteria:** Menu bar and window behavior work, microphone permission handling is verified, and shortcut and text-insertion approaches are validated.
@@ -53,9 +53,9 @@ Tasks:
 **Objective:** Establish reliable audio capture and local speech recognition.
 
 Tasks:
-- [ ] Implement microphone capture using AVFoundation.
-- [ ] Handle audio session lifecycle and interruptions.
-- [ ] Integrate whisper.cpp.
+- [ ] Implement microphone capture using AVFoundation. (Implemented; awaiting manual verification.)
+- [ ] Handle audio session lifecycle and interruptions. (Implemented; awaiting manual verification.)
+- [ ] Integrate whisper.cpp. (Implemented; awaiting verification with the microphone.)
 - [ ] Evaluate suitable Whisper models.
 - [ ] Evaluate Apple's Speech framework.
 - [ ] Measure transcription accuracy, latency, memory, and CPU usage.
@@ -67,11 +67,11 @@ Tasks:
 **Objective:** Deliver the first major user-facing capability.
 
 Tasks:
-- [ ] Connect global shortcut to dictation.
-- [ ] Integrate audio capture and transcription.
-- [ ] Implement the Speak → Transcribe → Insert workflow.
-- [ ] Insert text into the currently focused application.
-- [ ] Handle recording cancellation and errors.
+- [ ] Connect global shortcut to dictation. (Implemented; awaiting manual verification.)
+- [ ] Integrate audio capture and transcription. (Implemented; awaiting manual verification.)
+- [ ] Implement the Speak → Transcribe → Insert workflow. (Implemented; awaiting manual verification.)
+- [ ] Insert text into the currently focused application. (Implemented; awaiting manual verification.)
+- [ ] Handle recording cancellation and errors. (Implemented; awaiting manual verification.)
 - [ ] Test across common macOS applications.
 
 **Completion criteria:** Users can activate dictation, speak, and insert transcribed text into other applications without requiring a separate editing screen by default.
@@ -81,12 +81,12 @@ Tasks:
 **Objective:** Establish reliable communication with Anthropic Claude.
 
 Tasks:
-- [ ] Integrate the Claude Messages API.
-- [ ] Secure API credentials using macOS Keychain.
-- [ ] Implement message submission.
-- [ ] Implement streaming responses.
-- [ ] Handle errors, cancellation, and network interruptions.
-- [ ] Establish conversation state and persistence.
+- [ ] Integrate the Claude Messages API. (Implemented; awaiting a real API test.)
+- [ ] Secure API credentials using macOS Keychain. (Implemented; awaiting a real API test.)
+- [ ] Implement message submission. (Implemented; awaiting a real API test.)
+- [ ] Implement streaming responses. (Implemented; awaiting a real API test.)
+- [ ] Handle errors, cancellation, and network interruptions. (Implemented; awaiting a real API test.)
+- [ ] Establish conversation state and persistence. (Implemented; awaiting a real API test.)
 
 **Completion criteria:** FlowAI can securely communicate with Claude and display streamed responses.
 
@@ -95,13 +95,13 @@ Tasks:
 **Objective:** Connect speech recognition, Claude, and voice output.
 
 Tasks:
-- [ ] Connect microphone input to speech recognition.
-- [ ] Send recognized text to Claude.
-- [ ] Display streaming responses.
-- [ ] Integrate AVSpeechSynthesizer.
-- [ ] Implement playback controls.
-- [ ] Support interruption and cancellation.
-- [ ] Maintain conversation continuity.
+- [ ] Connect microphone input to speech recognition. (Implemented; awaiting manual verification.)
+- [ ] Send recognized text to Claude. (Implemented; awaiting manual verification.)
+- [ ] Display streaming responses. (Implemented; awaiting manual verification.)
+- [ ] Integrate AVSpeechSynthesizer. (Implemented; awaiting manual verification.)
+- [ ] Implement playback controls. (Implemented; awaiting manual verification.)
+- [ ] Support interruption and cancellation. (Implemented; awaiting manual verification.)
+- [ ] Maintain conversation continuity. (Implemented; awaiting manual verification.)
 
 **Completion criteria:** Users can speak to Claude, receive visible and audible responses, and interrupt playback to continue the conversation.
 
@@ -183,7 +183,7 @@ Detailed implementation tasks belong in the development workflow or issue tracke
 
 **Status:** In Progress (M0 completed on 2026-12-22)
 
-**Immediate next action:** Research and plan the global keyboard shortcut prototype.
+**Immediate next action:** Manually verify dictation and voice chat end to end.
 
 ---
 

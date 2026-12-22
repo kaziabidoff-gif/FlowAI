@@ -10,7 +10,16 @@ struct FloatingPanelControllerTests {
     private func makeController() -> FloatingPanelController {
         FloatingPanelController(
             microphone: FakeMicrophoneSystem(.authorized).makePermission(),
+            dictation: makeDictation(),
             autosaveName: autosaveName
+        )
+    }
+
+    private func makeDictation() -> DictationController {
+        DictationController(
+            audio: AudioCaptureService(input: AudioCaptureServiceTests.FakeInput(), isAuthorized: { false }),
+            recognizer: WhisperRecognizer(modelURL: URL(filePath: "/nonexistent")),
+            insertion: TextInsertionService()
         )
     }
 
@@ -87,7 +96,11 @@ struct FloatingPanelControllerTests {
     @Test func showingThePanelRefreshesMicrophoneStatus() {
         let system = FakeMicrophoneSystem(.notDetermined)
         let microphone = system.makePermission()
-        let controller = FloatingPanelController(microphone: microphone, autosaveName: autosaveName)
+        let controller = FloatingPanelController(
+            microphone: microphone,
+            dictation: makeDictation(),
+            autosaveName: autosaveName
+        )
         defer { cleanUp(controller) }
 
         system.status = .authorized

@@ -11,11 +11,17 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
     private(set) var isVisible = false
 
     @ObservationIgnored private let microphone: MicrophonePermission
+    @ObservationIgnored private let dictation: DictationController
     @ObservationIgnored private let autosaveName: String
     @ObservationIgnored private(set) var panel: NSPanel?
 
-    init(microphone: MicrophonePermission, autosaveName: String = "FlowAIFloatingPanel") {
+    init(
+        microphone: MicrophonePermission,
+        dictation: DictationController,
+        autosaveName: String = "FlowAIFloatingPanel"
+    ) {
         self.microphone = microphone
+        self.dictation = dictation
         self.autosaveName = autosaveName
         super.init()
     }
@@ -57,10 +63,12 @@ final class FloatingPanelController: NSObject, NSWindowDelegate {
         panel.isFloatingPanel = true
         panel.level = .floating
         panel.hidesOnDeactivate = false
+        // Stays up when FlowAI hides itself after the chat window closes.
+        panel.canHide = false
         panel.becomesKeyOnlyIfNeeded = true
         panel.isReleasedWhenClosed = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        panel.contentView = NSHostingView(rootView: FloatingPanelView(microphone: microphone))
+        panel.contentView = NSHostingView(rootView: FloatingPanelView(microphone: microphone, dictation: dictation))
         panel.delegate = self
 
         if !panel.setFrameUsingName(autosaveName) {

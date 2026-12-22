@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		AB0000000000000000000003 /* Whisper in Frameworks */ = {isa = PBXBuildFile; productRef = AB0000000000000000000002 /* Whisper */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		A60000000000000000000001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -39,6 +43,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB0000000000000000000003 /* Whisper in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -89,6 +94,9 @@
 				A20000000000000000000001 /* FlowAI */,
 			);
 			name = FlowAI;
+			packageProductDependencies = (
+				AB0000000000000000000002 /* Whisper */,
+			);
 			productName = FlowAI;
 			productReference = A10000000000000000000001 /* FlowAI.app */;
 			productType = "com.apple.product-type.application";
@@ -136,6 +144,9 @@
 				Base,
 			);
 			mainGroup = A30000000000000000000001;
+			packageReferences = (
+				AB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/Whisper" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A30000000000000000000002 /* Products */;
 			projectDirPath = "";
@@ -348,6 +359,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AB0000000000000000000001 /* XCLocalSwiftPackageReference "Packages/Whisper" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Whisper;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AB0000000000000000000002 /* Whisper */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Whisper;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A80000000000000000000001 /* Project object */;
 }
