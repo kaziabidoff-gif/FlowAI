@@ -2,8 +2,8 @@
 
 ## 1. Project Status
 
-- **Overall status:** Planning
-- **Current milestone:** M0 — Native Project Foundation
+- **Overall status:** In Progress
+- **Current milestone:** M1 — macOS Integration Foundation
 - **Current milestone status:** Not Started
 - **Last updated:** 2026-12-22
 
@@ -11,7 +11,7 @@
 
 | Milestone | Description | Status |
 |---|---|---|
-| M0 | Native Project Foundation | Not Started |
+| M0 | Native Project Foundation | Completed |
 | M1 | macOS Integration Foundation | Not Started |
 | M2 | Audio and Speech Recognition | Not Started |
 | M3 | Universal Voice Typing MVP | Not Started |
@@ -22,14 +22,15 @@
 
 ## 3. Current Work
 
-**M0 — Native Project Foundation**
+**M1 — macOS Integration Foundation**
 
-- [ ] Create the native macOS Xcode project using Swift.
-- [ ] Set up the initial SwiftUI application entry point.
-- [ ] Establish the initial source-code and test structure.
-- [ ] Build and launch the application successfully.
+- [ ] Menu bar integration and floating window (Task 1).
+- [ ] Microphone permission handling.
+- [ ] Global keyboard shortcut prototype.
+- [ ] Clipboard-based text insertion prototype.
+- [ ] Accessibility permissions and application compatibility.
 
-**Completion criteria:** The application builds and launches on the target Mac, with the initial project structure in place.
+M0 verification (2026-12-22): Debug and Release builds succeeded, 1 unit test passed, and the Release app launched and opened a window on the target Mac.
 
 ## 4. Blockers
 
@@ -37,7 +38,7 @@ None currently identified.
 
 ## 5. Next Action
 
-Create the native macOS Xcode project and verify that the starter application builds and launches.
+Implement M1 Task 1: menu bar integration and floating window.
 
 ## 6. Tracker Maintenance Rules
 

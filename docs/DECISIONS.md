@@ -34,6 +34,12 @@ This document records the approved product direction, technology choices, and im
 | Credential storage | macOS Keychain |
 | Networking | URLSession + Swift Concurrency |
 | Development | Claude Code, Xcode, Swift Package Manager |
+| Language mode | Swift 6 |
+| Unit testing | Swift Testing |
+| Minimum macOS version | 15.0 (provisional) |
+| App Sandbox | Disabled; Hardened Runtime enabled |
+
+The App Sandbox is disabled because the Accessibility API, expected to be needed for text insertion, does not work from a sandboxed app. This rules out Mac App Store distribution.
 
 C and C++ may be used for established libraries such as whisper.cpp.
 
@@ -52,7 +58,7 @@ C and C++ may be used for established libraries such as whisper.cpp.
 
 These choices require research or practical testing before finalization:
 
-- Minimum supported macOS version.
+- Final minimum supported macOS version (15.0 for now).
 - Best Whisper model and configuration.
 - Whether Apple's Speech framework should supplement Whisper.
 - Cloud speech recognition provider.
